@@ -818,6 +818,8 @@ vendor/bin/phpunit
 
 If you find any security related issues, please contact me directly at [mail@ashallendesign.co.uk](mailto:mail@ashallendesign.co.uk) to report it.
 
+Please see the [security policy](SECURITY.md) for supported versions and reporting guidelines.
+
 ## Contribution
 
 If you wish to make any changes or improvements to the package, feel free to make a pull request.
