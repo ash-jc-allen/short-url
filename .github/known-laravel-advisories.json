@@ -38,5 +38,93 @@
     "PKSA-yxbx-3c9s-cjt9": {
         "apply": "block",
         "reason": "Allow Laravel 11 compatibility testing in CI; keep reporting this advisory in audits."
+    },
+    "PKSA-16fm-tg19-kz9f": {
+        "apply": "block",
+        "reason": "Allow Laravel 11 compatibility testing in CI; keep reporting this advisory in audits."
+    },
+    "PKSA-273f-gxck-7gpy": {
+        "apply": "block",
+        "reason": "Allow Laravel 11 compatibility testing in CI; keep reporting this advisory in audits."
+    },
+    "PKSA-2jm5-zg8t-gmsk": {
+        "apply": "block",
+        "reason": "Allow Laravel 11 compatibility testing in CI; keep reporting this advisory in audits."
+    },
+    "PKSA-3x2y-3rbt-8qtd": {
+        "apply": "block",
+        "reason": "Allow Laravel 11 compatibility testing in CI; keep reporting this advisory in audits."
+    },
+    "PKSA-4wqj-2k6d-zyg3": {
+        "apply": "block",
+        "reason": "Allow Laravel 11 compatibility testing in CI; keep reporting this advisory in audits."
+    },
+    "PKSA-4zx3-v5y3-4kd2": {
+        "apply": "block",
+        "reason": "Allow Laravel 11 compatibility testing in CI; keep reporting this advisory in audits."
+    },
+    "PKSA-6gnv-zb3x-x4nv": {
+        "apply": "block",
+        "reason": "Allow Laravel 11 compatibility testing in CI; keep reporting this advisory in audits."
+    },
+    "PKSA-7567-ypy7-f3yn": {
+        "apply": "block",
+        "reason": "Allow Laravel 11 compatibility testing in CI; keep reporting this advisory in audits."
+    },
+    "PKSA-7fhc-d1t3-wccc": {
+        "apply": "block",
+        "reason": "Allow Laravel 11 compatibility testing in CI; keep reporting this advisory in audits."
+    },
+    "PKSA-c3qv-pyjx-rn63": {
+        "apply": "block",
+        "reason": "Allow Laravel 11 compatibility testing in CI; keep reporting this advisory in audits."
+    },
+    "PKSA-ckqv-7yzv-gvdp": {
+        "apply": "block",
+        "reason": "Allow Laravel 11 compatibility testing in CI; keep reporting this advisory in audits."
+    },
+    "PKSA-gzfy-jkc7-87gz": {
+        "apply": "block",
+        "reason": "Allow Laravel 11 compatibility testing in CI; keep reporting this advisory in audits."
+    },
+    "PKSA-nbbk-znnv-3y2b": {
+        "apply": "block",
+        "reason": "Allow Laravel 11 compatibility testing in CI; keep reporting this advisory in audits."
+    },
+    "PKSA-nrwf-drgv-dtyn": {
+        "apply": "block",
+        "reason": "Allow Laravel 11 compatibility testing in CI; keep reporting this advisory in audits."
+    },
+    "PKSA-qvhs-ry2j-51w5": {
+        "apply": "block",
+        "reason": "Allow Laravel 11 compatibility testing in CI; keep reporting this advisory in audits."
+    },
+    "PKSA-sgm8-1xcp-bj7c": {
+        "apply": "block",
+        "reason": "Allow Laravel 11 compatibility testing in CI; keep reporting this advisory in audits."
+    },
+    "PKSA-sr9t-nhyt-2gqs": {
+        "apply": "block",
+        "reason": "Allow Laravel 11 compatibility testing in CI; keep reporting this advisory in audits."
+    },
+    "PKSA-ttj4-387d-f4dg": {
+        "apply": "block",
+        "reason": "Allow Laravel 11 compatibility testing in CI; keep reporting this advisory in audits."
+    },
+    "PKSA-xggw-63vc-6cjz": {
+        "apply": "block",
+        "reason": "Allow Laravel 11 compatibility testing in CI; keep reporting this advisory in audits."
+    },
+    "PKSA-z7tc-rpn4-1cc2": {
+        "apply": "block",
+        "reason": "Allow Laravel 11 compatibility testing in CI; keep reporting this advisory in audits."
+    },
+    "PKSA-zqv1-wb2k-m778": {
+        "apply": "block",
+        "reason": "Allow Laravel 11 compatibility testing in CI; keep reporting this advisory in audits."
+    },
+    "PKSA-zz6c-99qn-3hnd": {
+        "apply": "block",
+        "reason": "Allow Laravel 11 compatibility testing in CI; keep reporting this advisory in audits."
     }
 }
