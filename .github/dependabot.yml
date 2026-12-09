@@ -4,4 +4,20 @@ updates:
   directory: "/"
   schedule:
     interval: daily
+  cooldown:
+    default-days: 3
+  open-pull-requests-limit: 10
+- package-ecosystem: github-actions
+  directory: "/"
+  schedule:
+    interval: daily
+  cooldown:
+    default-days: 3
+  open-pull-requests-limit: 10
+- package-ecosystem: docker
+  directory: "/.github/workflows"
+  schedule:
+    interval: daily
+  cooldown:
+    default-days: 3
   open-pull-requests-limit: 10
