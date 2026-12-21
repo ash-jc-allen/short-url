@@ -35,14 +35,26 @@ class ShortURLController
      */
     private function forwardQueryParams(Request $request, ShortURL $shortURL): string
     {
-        $queryString = parse_url($shortURL->destination_url, PHP_URL_QUERY);
+        $destinationUrl = $shortURL->destination_url;
 
         if (empty($request->query())) {
-            return $shortURL->destination_url;
+            return $destinationUrl;
         }
+
+        // Query parameters must be added before the fragment, otherwise they
+        // would become part of the fragment and never reach the destination.
+        $fragment = '';
+        $fragmentPosition = strpos($destinationUrl, '#');
+
+        if ($fragmentPosition !== false) {
+            $fragment = substr($destinationUrl, $fragmentPosition);
+            $destinationUrl = substr($destinationUrl, 0, $fragmentPosition);
+        }
+
+        $queryString = parse_url($destinationUrl, PHP_URL_QUERY);
 
         $separator = $queryString ? '&' : '?';
 
-        return $shortURL->destination_url.$separator.http_build_query($request->query());
+        return $destinationUrl.$separator.http_build_query($request->query()).$fragment;
     }
 }

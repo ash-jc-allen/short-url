@@ -207,6 +207,18 @@ final class ShortURLControllerTest extends TestCase
                 'https://google.com?param1=hello&param2=123',
                 'https://google.com?param1=hello&param2=123&param3=abc',
             ],
+            [
+                '/short/12345',
+                '/short/12345?param1=abc',
+                'https://google.com/page#section',
+                'https://google.com/page?param1=abc#section',
+            ],
+            [
+                '/short/12345',
+                '/short/12345?param2=abc',
+                'https://google.com/page?param1=hello#section',
+                'https://google.com/page?param1=hello&param2=abc#section',
+            ],
         ];
     }
 }
