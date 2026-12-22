@@ -549,6 +549,7 @@ class Builder
         $this->trackVisits = null;
         $this->trackIPAddress = null;
         $this->trackOperatingSystem = null;
+        $this->trackOperatingSystemVersion = null;
         $this->trackBrowser = null;
         $this->trackBrowserVersion = null;
         $this->trackRefererURL = null;

@@ -339,6 +339,21 @@ final class BuilderTest extends TestCase
     }
 
     #[Test]
+    public function tracking_options_set_for_one_short_url_are_not_used_for_the_next_one_made_using_the_facade(): void
+    {
+        config(['short-url.tracking.fields.operating_system_version' => true]);
+
+        $first = ShortURLAlias::destinationUrl('https://domain.com')
+            ->trackOperatingSystemVersion(false)
+            ->make();
+
+        $second = ShortURLAlias::destinationUrl('https://domain.com')->make();
+
+        $this->assertFalse($first->track_operating_system_version);
+        $this->assertTrue($second->track_operating_system_version);
+    }
+
+    #[Test]
     public function short_url_can_be_created_and_stored_in_the_database_using_the_facade(): void
     {
         ShortURLAlias::destinationUrl('http://domain.com')
