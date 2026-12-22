@@ -160,6 +160,24 @@ final class ShortURLControllerTest extends TestCase
     }
 
     #[Test]
+    public function destination_query_and_fragment_are_preserved_when_query_forwarding_is_disabled(): void
+    {
+        ShortURL::query()->create([
+            'destination_url' => 'https://google.com/page?param1=hello#section',
+            'default_short_url' => config('short-url.default_url').'/short/12345',
+            'url_key' => '12345',
+            'forward_query_params' => false,
+            'redirect_status_code' => 301,
+            'single_use' => true,
+            'track_visits' => true,
+        ]);
+
+        $this->get('/short/12345?param2=abc')
+            ->assertStatus(301)
+            ->assertRedirect('https://google.com/page?param1=hello#section');
+    }
+
+    #[Test]
     #[DataProvider('forwardQueryParamsProvider')]
     public function visitor_is_redirected_to_the_destination_with_source_query_parameters_if_option_set_to_true(
         string $shortUrl,
@@ -218,6 +236,78 @@ final class ShortURLControllerTest extends TestCase
                 '/short/12345?param2=abc',
                 'https://google.com/page?param1=hello#section',
                 'https://google.com/page?param1=hello&param2=abc#section',
+            ],
+            'empty fragment' => [
+                '/short/12345',
+                '/short/12345?param1=abc',
+                'https://google.com/page#',
+                'https://google.com/page?param1=abc#',
+            ],
+            'zero fragment' => [
+                '/short/12345',
+                '/short/12345?param1=abc',
+                'https://google.com/page#0',
+                'https://google.com/page?param1=abc#0',
+            ],
+            'fragment containing query delimiters and another hash' => [
+                '/short/12345',
+                '/short/12345?param1=abc',
+                'https://google.com/page#section?x=1&y=2#tail',
+                'https://google.com/page?param1=abc#section?x=1&y=2#tail',
+            ],
+            'encoded hashes are preserved' => [
+                '/short/12345',
+                '/short/12345?param1=abc',
+                'https://google.com/a%23b?x=%23#part%23two',
+                'https://google.com/a%23b?x=%23&param1=abc#part%23two',
+            ],
+            'empty query without fragment' => [
+                '/short/12345',
+                '/short/12345?param1=abc',
+                'https://google.com/page?',
+                'https://google.com/page?param1=abc',
+            ],
+            'empty query with fragment' => [
+                '/short/12345',
+                '/short/12345?param1=abc',
+                'https://google.com/page?#section',
+                'https://google.com/page?param1=abc#section',
+            ],
+            'zero query without fragment' => [
+                '/short/12345',
+                '/short/12345?param1=abc',
+                'https://google.com/page?0',
+                'https://google.com/page?0&param1=abc',
+            ],
+            'zero query with fragment' => [
+                '/short/12345',
+                '/short/12345?param1=abc',
+                'https://google.com/page?0#section',
+                'https://google.com/page?0&param1=abc#section',
+            ],
+            'question mark at the end of an existing query value' => [
+                '/short/12345',
+                '/short/12345?param1=abc',
+                'https://google.com/page?x=?#section',
+                'https://google.com/page?x=?&param1=abc#section',
+            ],
+            'no incoming query preserves existing query and empty fragment' => [
+                '/short/12345',
+                '/short/12345',
+                'https://google.com/page?param1=hello#',
+                'https://google.com/page?param1=hello#',
+            ],
+            'duplicate query keys with fragment' => [
+                '/short/12345',
+                '/short/12345?param1=abc',
+                'https://google.com/page?param1=hello#section',
+                'https://google.com/page?param1=hello&param1=abc#section',
+            ],
+            'incoming encoded delimiters stay in the query' => [
+                '/short/12345',
+                '/short/12345?param1=a%23b%26c%3Fd',
+                'https://google.com/page#section',
+                'https://google.com/page?param1=a%23b%26c%3Fd#section',
             ],
         ];
     }

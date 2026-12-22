@@ -30,8 +30,8 @@ class ShortURLController
     }
 
     /**
-     * Add the query parameters from the request to the end of the
-     * destination URL that the user is to be forwarded to.
+     * Append the request's query parameters to the destination URL's
+     * query string, preserving any fragment at the end of the URL.
      */
     private function forwardQueryParams(Request $request, ShortURL $shortURL): string
     {
@@ -43,18 +43,27 @@ class ShortURLController
 
         // Query parameters must be added before the fragment, otherwise they
         // would become part of the fragment and never reach the destination.
-        $fragment = '';
-        $fragmentPosition = strpos($destinationUrl, '#');
+        $destinationParts = explode(separator: '#', string: $destinationUrl, limit: 2);
 
-        if ($fragmentPosition !== false) {
-            $fragment = substr($destinationUrl, $fragmentPosition);
-            $destinationUrl = substr($destinationUrl, 0, $fragmentPosition);
+        $destinationUrlWithoutFragment = $destinationParts[0];
+        $fragment = $destinationParts[1] ?? null;
+
+        // Locate the first query delimiter to determine whether to start a query,
+        // fill an empty query, or append parameters to an existing query.
+        $queryPosition = strpos($destinationUrlWithoutFragment, '?');
+
+        $separator = match (true) {
+            $queryPosition === false => '?',
+            $queryPosition === strlen($destinationUrlWithoutFragment) - 1 => '',
+            default => '&',
+        };
+
+        $redirectTo = $destinationUrlWithoutFragment.$separator.http_build_query($request->query());
+
+        if ($fragment !== null) {
+            $redirectTo .= '#'.$fragment;
         }
 
-        $queryString = parse_url($destinationUrl, PHP_URL_QUERY);
-
-        $separator = $queryString ? '&' : '?';
-
-        return $destinationUrl.$separator.http_build_query($request->query()).$fragment;
+        return $redirectTo;
     }
 }
