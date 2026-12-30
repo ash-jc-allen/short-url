@@ -28,7 +28,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property bool $track_browser_version
  * @property bool $track_referer_url
  * @property bool $track_device_type
- * @property CarbonInterface $activated_at
+ * @property CarbonInterface|null $activated_at
  * @property CarbonInterface|null $deactivated_at
  * @property CarbonInterface $created_at
  * @property CarbonInterface $updated_at
