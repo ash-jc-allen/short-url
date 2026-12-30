@@ -80,7 +80,7 @@ A Laravel package that can be used for adding shortened URLs to your existing we
 The package has been developed and tested to work with the following minimum requirements:
 
 - PHP 8.2
-- Laravel 10.0
+- Laravel 11.0
 
 Short URL requires either the [BC Math](https://secure.php.net/manual/en/book.bc.php) or [GMP](https://secure.php.net/manual/en/book.gmp.php) PHP extensions in order to work.
 
@@ -817,6 +817,8 @@ vendor/bin/phpunit
 ## Security
 
 If you find any security related issues, please contact me directly at [mail@ashallendesign.co.uk](mailto:mail@ashallendesign.co.uk) to report it.
+
+Please see the [security policy](SECURITY.md) for supported versions and reporting guidelines.
 
 ## Contribution
 
