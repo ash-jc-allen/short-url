@@ -1,5 +1,15 @@
 # Changelog
 
+**v8.7.0 (released 2026-12-30):**
+
+- Fixed bug which threw an error when `activated_at` is `null` and using Carbon v3. [#329](https://github.com/ash-jc-allen/short-url/pull/329)
+- Fixed bug to ensure that forwarded query parameters are always before the destination URL's fragment. [#339](https://github.com/ash-jc-allen/short-url/pull/339)
+- Fixed bug which didn't reset the operating system version tracking option after making a short URL. [#341](https://github.com/ash-jc-allen/short-url/pull/341)
+- Added a security policy. [#335](https://github.com/ash-jc-allen/short-url/pull/335)
+- Improved Dependabot coverage. [#335](https://github.com/ash-jc-allen/short-url/pull/335)
+- Pinned the Postgres version for GitHub Actions CI workflows. [#335](https://github.com/ash-jc-allen/short-url/pull/335)
+- Updated GitHub Actions workflow dependencies to improve security. [#340](https://github.com/ash-jc-allen/short-url/pull/340), [#337](https://github.com/ash-jc-allen/short-url/pull/337), [#336](https://github.com/ash-jc-allen/short-url/pull/336)
+
 **v8.6.0 (released 2026-11-18):**
 
 - Added support for `ashallendesign/laravel-config-validator` 3.0. [#330](https://github.com/ash-jc-allen/short-url/pull/330)
